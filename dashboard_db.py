@@ -2116,6 +2116,20 @@ def main() -> None:
                               _secret("GITHUB_REPO") or github_dispatch.DEFAULT_REPO)
         return
 
+    # 14.12.2026: мониторинг BSR конкурентов переехал в PPC Scorecard (решение владельца). Конкуренты по группам и
+    # история перенесены туда 11.12; сбор здесь выключен. Раздел «Best Seller подкатегории» работает как раньше.
+    if os.environ.get("BSR_MONITORING_OLD_OK") != "1":
+        st.markdown("### Мониторинг BSR переехал")
+        st.markdown(
+            "Конкуренты по группам и вся история BSR теперь в **PPC Scorecard**, раздел «Конкуренты»: "
+            "[scorecard.maximumstores.online/#/competitors](https://scorecard.maximumstores.online/#/competitors)\n\n"
+            "Вход через Google, рабочей почтой. Здесь данные больше не обновляются. "
+            "Раздел «Best Seller подкатегории» выше работает как раньше."
+        )
+        st.link_button("Открыть «Конкуренты» в PPC Scorecard", "https://scorecard.maximumstores.online/#/competitors",
+                       type="primary")
+        return
+
     if not _management_open() and manage_role is None:
         st.info(
             "Режим просмотра: дашборд показывает данные из PostgreSQL, не запускает парсер и не "
